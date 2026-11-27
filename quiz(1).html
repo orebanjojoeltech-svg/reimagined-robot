@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chalkboard Challenge</title>
+<link rel="stylesheet" href="quiz(1).css">
+</head>
+<body>
+<main class="board">
+<div class="brand-row"><h1>✎ Chalkboard Challenge</h1><span class="status-pill"><span class="status-dot"></span><span id="connectionStatus">Learning mode</span></span></div>
+<p class="subtitle">Learn • Think • Score • Improve</p>
+
+<!-- 2. Settings and home screen -->
+<section id="home" class="panel">
+<h2>Quiz Settings</h2>
+<div class="controls">
+<div><label for="subject">Subject</label><select id="subject">
+<option>Mixed</option><option>General Knowledge</option><option>Science</option><option>Computers</option><option>Maths</option><option>Geography</option><option>History</option><option>Sports</option><option>Music</option><option>Film and TV</option><option>Books and Art</option><option>Animals</option><option>Video Games</option><option>Mythology</option><option>Society and Politics</option><option>Nigeria and School</option>
+</select></div>
+<div><label for="amount">Number of questions</label><select id="amount"><option>10</option><option>20</option><option>30</option><option>50</option></select></div>
+<div><label for="level">Difficulty</label><select id="level"><option value="any">Any</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></div>
+<div><label for="seconds">Timer per question</label><select id="seconds"><option value="15">15 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="0">None</option></select></div>
+</div>
+<p class="small">Nigeria and School uses only the offline question bank. Other subjects try the online sources too.</p>
+<div class="hero-actions"><button id="start">Start quiz</button><button id="soundToggle" type="button" class="secondary">Sound: On</button></div>
+<p id="loadmsg" class="small" aria-live="polite"></p>
+</section>
+
+<!-- 3. Quiz screen, score, timer, progress, lifelines and choices -->
+<section id="game" class="panel hidden">
+<div class="stats">
+<div class="stat"><strong id="score">0</strong><span>Points</span></div>
+<div class="stat"><strong id="streak">0</strong><span>Streak</span></div>
+<div class="stat"><strong id="counter">1 / 10</strong><span>Progress</span></div>
+<div class="timer-wrap"><div class="timer-ring"><span id="timer">--</span></div></div>
+</div>
+<div class="progress" aria-label="Quiz progress"><div id="bar"></div></div>
+<div class="row"><span id="subjectTag" class="tag"></span><span id="sourceTag" class="tag"></span></div>
+<div class="question-card"><h2 id="question" class="question"></h2>
+<div class="answers" id="answers"></div></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="tools"><button id="half">50/50</button><button id="skip" class="secondary">Skip question</button><button id="pause" class="secondary">Pause timer</button></div>
+<button id="next" class="hidden">Next question →</button>
+<p class="small">Keyboard: press 1–4 to answer.</p>
+</section>
+
+<!-- 4. Results and mistake review -->
+<section id="results" class="panel hidden">
+<h2>Quiz Complete!</h2>
+<div id="rankBadge" class="rank-badge"></div>
+<div class="result-grid">
+<div class="metric"><strong id="finalscore">0</strong><span>Points</span></div>
+<div class="metric"><strong id="percentage">0%</strong><span>Accuracy</span></div>
+<div class="metric"><strong id="beststreak">0</strong><span>Best streak</span></div>
+<div class="metric"><strong id="bestscore">0</strong><span>Personal best</span></div>
+</div>
+<h3>Questions from each source</h3><div id="sources"></div>
+<h3>Review your mistakes</h3><div id="review"></div>
+<button id="again">Play again</button>
+</section>
+<footer>Made for curious learners • Your progress is saved on this device</footer>
+</main>
+
+<script src="quiz(1).js"></script>
+</body>
+</html>
